@@ -1,0 +1,359 @@
+@layer base, utils, components;
+
+@import "@webtui/css/base.css";
+
+/* Utils */
+@import "@webtui/css/utils/box.css";
+
+/* Components */
+@import "@webtui/css/components/button.css";
+@import "@webtui/css/components/typography.css";
+@import "@webtui/css/components/badge.css";
+@import "@webtui/css/components/separator.css";
+
+@import "@webtui/theme-catppuccin";
+@import "@webtui/plugin-nf";
+
+@layer base {
+    :root {
+        --font-family: "JetBrains Mono", Menlo, Monaco, monospace, "Symbols Nerd Font";
+    }
+}
+
+/* ============================
+   Layout
+   ============================ */
+
+.container {
+    max-width: 90ch;
+    margin: 0 auto;
+    padding: 2lh 2ch;
+    padding-top: 6lh;
+}
+
+.section {
+    /* Relying on flex gap in container for spacing */
+}
+
+.section h2 {
+    margin-top: 0;
+    margin-bottom: 1lh;
+}
+
+/* ============================
+   Navbar
+   ============================ */
+
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    background: var(--base);
+    padding: 0 2ch !important;
+}
+
+.navbar-inner {
+    max-width: 90ch;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+.navbar-brand {
+    font-weight: bold;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.navbar-links {
+    display: flex;
+    align-items: center;
+    gap: 2ch;
+    flex-wrap: wrap;
+}
+
+.nav-link {
+    color: var(--subtext1);
+    text-decoration: none;
+    transition: color 0.15s;
+    white-space: nowrap;
+}
+
+.nav-link:hover {
+    color: var(--mauve);
+}
+
+.hamburger {
+    display: none;
+    background: none;
+    border: none;
+    color: var(--text);
+    font-size: 1.4em;
+    cursor: pointer;
+    padding: 0 1ch;
+}
+
+.navbar-actions-mobile {
+    display: none;
+    align-items: center;
+    gap: 1ch;
+}
+
+.theme-toggle {
+    background: none;
+    border: none;
+    color: var(--mauve);
+    cursor: pointer;
+    font-size: 1em;
+    padding: 0 1ch;
+}
+
+.desktop-only {
+    display: inline-flex;
+}
+
+@media (max-width: 700px) {
+    .navbar-links {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5lh;
+        padding: 1lh 0;
+    }
+
+    .navbar-links.open {
+        display: flex;
+    }
+
+    .desktop-only {
+        display: none !important;
+    }
+
+    .hamburger {
+        display: inline-block;
+    }
+
+    .navbar-actions-mobile {
+        display: flex;
+    }
+}
+
+/* ============================
+   Hero
+   ============================ */
+
+.hero {
+    text-align: center;
+    overflow-x: auto;
+}
+
+.ascii-art {
+    font-size: 0.85em;
+    line-height: 1.2;
+    display: inline-block;
+    text-align: left;
+}
+
+.tagline {
+    font-size: 1em;
+    color: var(--text);
+    margin-top: 1lh;
+}
+
+.cursor {
+    animation: blink 1s step-start infinite;
+    color: var(--green);
+}
+
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+.location {
+    margin-top: 0.5lh;
+}
+
+/* ============================
+   Skills
+   ============================ */
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(28ch, 1fr));
+    gap: 0.5lh 2ch;
+}
+
+.skill-category {
+    border: 1px solid var(--background2);
+    border-radius: 0;
+    padding: 1.5lh 2ch;
+    display: flex;
+    flex-direction: column;
+    transition: border-color 0.2s ease;
+}
+
+.skill-category h3 {
+    margin-bottom: 0.5lh;
+}
+
+.badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5lh 1ch;
+}
+
+/* ============================
+   Projects
+   ============================ */
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(32ch, 1fr));
+    gap: 1.5lh 2ch;
+}
+
+.project-card {
+    border: 1px solid var(--background2);
+    border-radius: 0;
+    padding: 1.5lh 2ch;
+    display: flex;
+    flex-direction: column;
+    transition: border-color 0.2s ease;
+}
+
+.project-card:hover {
+    border-style: dashed;
+    border-color: var(--sapphire);
+}
+
+.project-card h4 {
+    margin-bottom: 0.5lh;
+    color: var(--green);
+}
+
+.project-card p {
+    color: var(--subtext1);
+    margin-bottom: 0.5lh;
+}
+
+.project-card .badges {
+    margin-bottom: 0.5lh;
+}
+
+.project-links {
+    display: flex;
+    gap: 2ch;
+    margin-top: auto;
+}
+
+.project-link {
+    color: var(--sky);
+    text-decoration: none;
+    transition: color 0.15s;
+}
+
+.project-link:hover {
+    color: var(--blue);
+}
+
+/* ============================
+   Education
+   ============================ */
+
+.education-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(30ch, 1fr));
+    gap: 1lh 2ch;
+}
+
+/* ============================
+   Hobbies
+   ============================ */
+
+.hobbies-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1lh 2ch;
+}
+
+.hobby-item {
+    padding: 0.5lh 2ch;
+    color: var(--lavender);
+}
+
+/* ============================
+   Contact
+   ============================ */
+
+.contact-links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5lh;
+}
+
+.contact-link {
+    color: var(--text);
+    text-decoration: none;
+    display: flex;
+    gap: 1ch;
+    align-items: baseline;
+    transition: color 0.15s;
+    word-break: break-word;
+}
+
+.contact-link:hover {
+    color: var(--sky);
+}
+
+.contact-icon {
+    color: var(--mauve);
+    flex-shrink: 0;
+    width: 2ch;
+    text-align: center;
+}
+
+.contact-label {
+    color: var(--subtext1);
+    flex-shrink: 0;
+}
+
+.contact-text {
+    color: var(--sky);
+}
+
+/* ============================
+   Footer
+   ============================ */
+
+.footer {
+    text-align: center;
+    padding: 2lh 2ch;
+    border-top: 1px solid var(--surface1);
+}
+
+/* ============================
+   Responsive
+   ============================ */
+
+@media (max-width: 500px) {
+    .container {
+        padding: 2lh 1ch;
+        padding-top: 6lh;
+    }
+
+    .ascii-art {
+        font-size: 0.5em;
+    }
+
+    .skills-grid,
+    .projects-grid,
+    .education-grid {
+        grid-template-columns: 1fr;
+    }
+}
