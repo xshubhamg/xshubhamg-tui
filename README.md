@@ -1,73 +1,82 @@
-# React + TypeScript + Vite
+# xshubhamg-tui
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A terminal user interface (TUI) styled developer portfolio website built with React, TypeScript, and Vite.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+- **TUI Aesthetic**: Styled to resemble a terminal/command-line interface using the `@webtui/css` layout engine.
+- **Theme Support**: Integrated Catppuccin color scheme via `@webtui/theme-catppuccin` supporting dark mode (Mocha) and light mode (Latte).
+- **Nerd Fonts Integration**: Native terminal icons rendering using `@webtui/plugin-nf` (requires a Nerd Font installed on your system to render symbols properly).
+- **Responsive Layout**: Designed to scale gracefully across mobile, tablet, and desktop viewports.
+- **Interactive Sections**:
+  - Hero banner featuring ASCII art and a blinking terminal cursor.
+  - Profile summary (About).
+  - Technical skills list grouped by domain.
+  - Project showcase card grid containing live URLs and repository links.
+  - Education history timeline, blog posts feed simulation, hobbies, and contact details.
 
-## React Compiler
+## Tech Stack
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- **Framework**: React 19
+- **Build Tool**: Vite
+- **Language**: TypeScript
+- **Styling**: `@webtui/css`, `@webtui/theme-catppuccin`, and `@webtui/plugin-nf`
+- **Runtime & Package Manager**: Bun
 
-## Expanding the ESLint configuration
+## Getting Started
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+### Prerequisites
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+For icons and terminal glyphs to display correctly, you must have a Nerd Font (such as *JetBrains Mono Nerd Font*) installed on your system.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+### Installation
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+Clone the repository and install dependencies using Bun:
+
+```bash
+bun install
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+### Running Locally
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+To run the development server with Hot Module Replacement (HMR):
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+bun run dev
 ```
+
+Once started, open [http://localhost:5173](http://localhost:5173) in your browser.
+
+### Building for Production
+
+To build the static files for production deployment:
+
+```bash
+bun run build
+```
+
+This compiles the TypeScript files and outputs optimized static assets to the `dist` directory.
+
+### Preview Production Build
+
+To test and run the production build locally:
+
+```bash
+bun run preview
+```
+
+### Linting
+
+To run ESLint checking across the codebase:
+
+```bash
+bun run lint
+```
+
+## Directory Structure
+
+- `src/components/`: Modular React components representing each section of the page (Navbar, Hero, About, Skills, Projects, Education, Blog, Hobbies, Contact, Footer).
+- `src/hooks/`: Custom hooks, including `useTheme` for theme toggling and local storage synchronization.
+- `src/index.css`: Global style layer imports and custom theme overrides.
+- `src/main.tsx`: App entry point.
+- `index.html`: Base page template.
