@@ -1,15 +1,11 @@
-export default function Hobbies() {
-  const hobbies = [
-    { icon: '♟', label: 'Chess', link: 'https://chess.com/xshubhamg' },
-    { icon: '\uf17c', label: 'Linux Ricing', link: 'https://github.com/xshubhamg/hypr-dots' },
-    { icon: '\uf09b', label: 'Open Source', link: 'https://github.com/xshubhamg' },
-  ];
+import { HOBBIES } from "../constants/portfolio";
 
+export default function Hobbies() {
   return (
     <section id="hobbies" className="section">
       <h2>{'\uf11b'} Hobbies &amp; Interests</h2>
       <div className="hobbies-list">
-        {hobbies.map((hobby) => (
+        {HOBBIES.map((hobby) => (
           <a
             key={hobby.label}
             href={hobby.link}

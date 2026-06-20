@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { NAV_LINKS } from "../constants/portfolio";
 
 interface NavbarProps {
   isDark: boolean;
@@ -7,15 +8,6 @@ interface NavbarProps {
 
 export default function Navbar({ isDark, toggleTheme }: NavbarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
-
-  const links = [
-    { label: "\uf007 About", href: "#about" },
-    { label: "\ue796 Skills", href: "#skills" },
-    { label: "\uf07b Projects", href: "#projects" },
-    { label: "\uf19d Education", href: "#education" },
-    { label: "\uf02d Blog", href: "#blog" },
-    { label: "\uf0e0 Contact", href: "#contact" },
-  ];
 
   const handleNavClick = () => {
     setMenuOpen(false);
@@ -47,7 +39,7 @@ export default function Navbar({ isDark, toggleTheme }: NavbarProps) {
         </div>
 
         <div className={`navbar-links ${menuOpen ? "open" : ""}`}>
-          {links.map((link) => (
+          {NAV_LINKS.map((link) => (
             <a
               key={link.href}
               href={link.href}

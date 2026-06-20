@@ -1,38 +1,7 @@
-import { useState, useEffect } from 'react';
-
-interface BlogPost {
-  title: string;
-  link: string;
-  pubDate: string;
-  guid: string;
-}
+import { useRssFeed } from '../hooks/useRssFeed';
 
 export default function Blog() {
-  const [posts, setPosts] = useState<BlogPost[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
-
-  useEffect(() => {
-    fetch('https://api.rss2json.com/v1/api.json?rss_url=https://thoughts.xshubhamg.site/rss.xml')
-      .then((res) => res.json())
-      .then((data) => {
-        if (data.status === 'ok') {
-          // Fix links if they point to localhost from dev environment
-          const formattedPosts = data.items.map((item: any) => ({
-            ...item,
-            link: item.link.replace('http://localhost:3000', 'https://thoughts.xshubhamg.site'),
-          }));
-          setPosts(formattedPosts.slice(0, 3)); // Display latest 3 posts
-        } else {
-          setError('Failed to load recent posts.');
-        }
-      })
-      .catch((err) => {
-        console.error('Failed to fetch RSS:', err);
-        setError('Failed to load recent posts.');
-      })
-      .finally(() => setLoading(false));
-  }, []);
+  const { posts, loading, error } = useRssFeed('https://thoughts.xshubhamg.site/rss.xml');
 
   return (
     <section id="blog" className="section">

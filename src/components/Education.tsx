@@ -1,4 +1,37 @@
 import { useState } from 'react';
+import { EDUCATION_ITEMS, CERTIFICATION_ITEMS } from '../constants/portfolio';
+import type { TimelineItem } from '../constants/portfolio';
+
+interface TimelineRowProps {
+  item: TimelineItem;
+}
+
+function TimelineRow({ item }: TimelineRowProps) {
+  return (
+    <li style={{ marginBottom: "1lh" }}>
+      <div
+        style={{
+          display: "flex",
+          justifyContent: "space-between",
+          alignItems: "baseline",
+          gap: "1ch",
+        }}
+      >
+        <strong style={{ color: "var(--lavender)" }}>{item.title}</strong>
+        <span
+          style={{
+            color: "var(--overlay1)",
+            fontSize: "0.9em",
+            whiteSpace: "nowrap",
+          }}
+        >
+          {item.period}
+        </span>
+      </div>
+      <span style={{ color: "var(--subtext1)" }}>{item.institution}</span>
+    </li>
+  );
+}
 
 export default function Education() {
   const [activeTab, setActiveTab] = useState<'education' | 'certifications'>('education');
@@ -45,107 +78,17 @@ export default function Education() {
       <div>
         {activeTab === 'education' && (
           <ul>
-            <li style={{ marginBottom: "1lh" }}>
-              <div
-                style={{
-                  display: "flex",
-                  justifyContent: "space-between",
-                  alignItems: "baseline",
-                  gap: "1ch",
-                }}
-              >
-                <strong style={{ color: "var(--lavender)" }}>MCA</strong>
-                <span
-                  style={{
-                    color: "var(--overlay1)",
-                    fontSize: "0.9em",
-                    whiteSpace: "nowrap",
-                  }}
-                >
-                  2024 – Present
-                </span>
-              </div>
-              <span style={{ color: "var(--subtext1)" }}>IGNOU</span>
-            </li>
-            <li style={{ marginBottom: "1lh" }}>
-              <div
-                style={{
-                  display: "flex",
-                  justifyContent: "space-between",
-                  alignItems: "baseline",
-                  gap: "1ch",
-                }}
-              >
-                <strong style={{ color: "var(--lavender)" }}>
-                  B.Sc. Physical Science
-                </strong>
-                <span
-                  style={{
-                    color: "var(--overlay1)",
-                    fontSize: "0.9em",
-                    whiteSpace: "nowrap",
-                  }}
-                >
-                  2020 – 2023
-                </span>
-              </div>
-              <span style={{ color: "var(--subtext1)" }}>
-                Delhi University (CGPA: 8.1)
-              </span>
-            </li>
+            {EDUCATION_ITEMS.map((item, idx) => (
+              <TimelineRow key={idx} item={item} />
+            ))}
           </ul>
         )}
 
         {activeTab === 'certifications' && (
           <ul>
-            <li style={{ marginBottom: "1lh" }}>
-              <div
-                style={{
-                  display: "flex",
-                  justifyContent: "space-between",
-                  alignItems: "baseline",
-                  gap: "1ch",
-                }}
-              >
-                <strong style={{ color: "var(--lavender)" }}>
-                  Google AI Essentials
-                </strong>
-                <span
-                  style={{
-                    color: "var(--overlay1)",
-                    fontSize: "0.9em",
-                    whiteSpace: "nowrap",
-                  }}
-                >
-                  2026
-                </span>
-              </div>
-              <span style={{ color: "var(--subtext1)" }}>Google</span>
-            </li>
-            <li style={{ marginBottom: "1lh" }}>
-              <div
-                style={{
-                  display: "flex",
-                  justifyContent: "space-between",
-                  alignItems: "baseline",
-                  gap: "1ch",
-                }}
-              >
-                <strong style={{ color: "var(--lavender)" }}>
-                  Google Prompting Essentials
-                </strong>
-                <span
-                  style={{
-                    color: "var(--overlay1)",
-                    fontSize: "0.9em",
-                    whiteSpace: "nowrap",
-                  }}
-                >
-                  2026
-                </span>
-              </div>
-              <span style={{ color: "var(--subtext1)" }}>Google</span>
-            </li>
+            {CERTIFICATION_ITEMS.map((item, idx) => (
+              <TimelineRow key={idx} item={item} />
+            ))}
           </ul>
         )}
       </div>
